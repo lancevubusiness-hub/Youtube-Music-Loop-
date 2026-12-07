@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Music A-B Loop",
+  "version": "1.0.0",
+  "description": "Loop any section of a YouTube Music track. Set A and B on the timeline, then fine-tune either marker by dragging.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

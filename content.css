@@ -1,0 +1,136 @@
+#ytm-ab-loop-layer {
+  position: fixed !important;
+  left: 0;
+  top: 0;
+  z-index: 2147483000 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  font-family: Roboto, Arial, sans-serif !important;
+  color: #fff !important;
+}
+
+#ytm-ab-loop-layer [hidden] {
+  display: none !important;
+}
+
+#ytm-ab-loop-layer .ytm-ab-line {
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: 15px;
+  transform: translate(-50%, -50%);
+  border-radius: 1px;
+  background: #f8c9ff;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+#ytm-ab-loop-layer .ytm-ab-line-end {
+  background: #72efff;
+}
+
+#ytm-ab-loop-layer .ytm-ab-marker {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  border: 1px solid #10101a;
+  border-radius: 50%;
+  background: #f08dff;
+  color: #211027;
+  box-shadow: 0 0 5px #eb83ff88;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  font: 800 8px/12px Roboto, Arial, sans-serif;
+  text-align: center;
+}
+
+#ytm-ab-loop-layer .ytm-ab-marker-end {
+  border-color: #08151a;
+  background: #64e4f5;
+  color: #07171c;
+  box-shadow: 0 0 5px #64e4f588;
+}
+
+#ytm-ab-loop-layer .ytm-ab-marker:hover,
+#ytm-ab-loop-layer .ytm-ab-marker:focus-visible {
+  width: 17px;
+  height: 17px;
+  outline: 1px solid #fff;
+  outline-offset: 1px;
+}
+
+#ytm-ab-loop-layer .ytm-ab-marker:active {
+  cursor: grabbing;
+}
+
+#ytm-ab-loop-layer .ytm-ab-controls {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: min(calc(100vw - 16px), 360px);
+  padding: 3px 5px;
+  border: 1px solid #b889d45c;
+  border-radius: 8px;
+  background: #10101adb;
+  box-shadow: 0 2px 9px #0007;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+#ytm-ab-loop-layer .ytm-ab-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border: 1px solid #ffffff27;
+  border-radius: 6px;
+  background: #272631;
+  color: #f6f2ff;
+  font: 600 10px/1 Roboto, Arial, sans-serif;
+  cursor: pointer;
+}
+
+#ytm-ab-loop-layer .ytm-ab-controls button:hover {
+  background: #383344;
+  border-color: #c09bff;
+}
+
+#ytm-ab-loop-layer .ytm-ab-controls button.ytm-ab-armed {
+  border-color: #e2a5ff;
+  box-shadow: 0 0 0 1px #e2a5ff80;
+  color: #ffd7ff;
+}
+
+#ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-drag {
+  min-width: 17px;
+  width: 17px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: #c7c1d7;
+  cursor: move;
+  font-size: 13px;
+  touch-action: none;
+}
+
+#ytm-ab-loop-layer .ytm-ab-status {
+  padding: 0 3px;
+  color: #ded8e8;
+  font: 10px/1.2 Roboto, Arial, sans-serif;
+}
+
+@media (max-width: 420px) {
+  #ytm-ab-loop-layer .ytm-ab-status {
+    display: none;
+  }
+}
