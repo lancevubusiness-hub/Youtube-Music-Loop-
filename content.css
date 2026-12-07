@@ -32,34 +32,34 @@
 #ytm-ab-loop-layer .ytm-ab-marker {
   position: absolute;
   top: 50%;
-  width: 14px;
-  height: 14px;
-  min-width: 14px;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
   padding: 0;
   transform: translate(-50%, -50%);
-  border: 1px solid #10101a;
+  border: 2px solid #ffe9ff;
   border-radius: 50%;
   background: #f08dff;
   color: #211027;
-  box-shadow: 0 0 5px #eb83ff88;
+  box-shadow: 0 0 0 2px #4c1d50cc, 0 0 8px #eb83ffaa;
   pointer-events: auto;
   cursor: grab;
   touch-action: none;
-  font: 800 8px/12px Roboto, Arial, sans-serif;
+  font: 800 9px/14px Roboto, Arial, sans-serif;
   text-align: center;
 }
 
 #ytm-ab-loop-layer .ytm-ab-marker-end {
-  border-color: #08151a;
+  border-color: #e5fcff;
   background: #64e4f5;
   color: #07171c;
-  box-shadow: 0 0 5px #64e4f588;
+  box-shadow: 0 0 0 2px #123d46cc, 0 0 8px #64e4f5aa;
 }
 
 #ytm-ab-loop-layer .ytm-ab-marker:hover,
 #ytm-ab-loop-layer .ytm-ab-marker:focus-visible {
-  width: 17px;
-  height: 17px;
+  width: 20px;
+  height: 20px;
   outline: 1px solid #fff;
   outline-offset: 1px;
 }
@@ -109,6 +109,24 @@
   border-color: #e2a5ff;
   box-shadow: 0 0 0 1px #e2a5ff80;
   color: #ffd7ff;
+}
+
+#ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-set-a,
+#ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-set-b {
+  min-width: 25px;
+  height: 23px;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+#ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-set-a {
+  border-color: #f08dff85;
+  box-shadow: inset 0 0 0 1px #f08dff24;
+}
+
+#ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-set-b {
+  border-color: #64e4f585;
+  box-shadow: inset 0 0 0 1px #64e4f524;
 }
 
 #ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-drag {

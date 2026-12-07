@@ -30,3 +30,6 @@ Works with desktop Chrome on Windows, macOS, and Linux. Chrome does not support 
 
 See [the architecture notes](docs/architecture.md) for the role of each file and [the store listing draft](docs/store-listing.md) for prepared Chrome Web Store copy.
 
+## Run the checks
+
+With Node.js installed, run `node --test` from this folder to check the loop boundary helpers.

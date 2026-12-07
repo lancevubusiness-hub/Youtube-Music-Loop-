@@ -1,6 +1,7 @@
 (() => {
   "use strict";
 
+  const loopCore = window.YtmAbLoopCore;
   const MIN_LOOP_SECONDS = 0.25;
   const state = {
     start: null,
@@ -27,6 +28,9 @@
   let clearButton = null;
   let statusText = null;
   let syncQueued = false;
+  let seekSequence = 0;
+  let seekFallbackTimer = 0;
+  let activeSeekCleanup = null;
 
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
@@ -86,16 +90,45 @@
       : state.armed ? `Click timeline for ${state.armed === "start" ? "A" : "B"}` : "Set A, then B";
   }
 
-  function seekToStart() {
+  function seekToStart({ resumePlayback = true } = {}) {
     if (!media || state.start === null) return;
+    const targetMedia = media;
+    const shouldResume = resumePlayback && !targetMedia.paused;
+    const token = ++seekSequence;
+    activeSeekCleanup?.();
     state.looping = true;
+
+    const finishSeek = () => {
+      if (token !== seekSequence) return;
+      targetMedia.removeEventListener("seeked", finishSeek);
+      window.clearTimeout(seekFallbackTimer);
+      seekFallbackTimer = 0;
+      activeSeekCleanup = null;
+      state.looping = false;
+
+      // Some YTM seeks pause playback as part of the timeline interaction.
+      // Resume only if the player was already running when the loop seek began.
+      if (shouldResume && media === targetMedia && targetMedia.paused) {
+        const playRequest = targetMedia.play();
+        playRequest?.catch(() => {});
+      }
+    };
+
+    activeSeekCleanup = () => {
+      targetMedia.removeEventListener("seeked", finishSeek);
+      window.clearTimeout(seekFallbackTimer);
+      seekFallbackTimer = 0;
+    };
+    targetMedia.addEventListener("seeked", finishSeek, { once: true });
     try {
-      media.currentTime = state.start;
+      targetMedia.currentTime = state.start;
     } catch (_) {
+      activeSeekCleanup?.();
+      activeSeekCleanup = null;
       state.looping = false;
       return;
     }
-    window.setTimeout(() => { state.looping = false; }, 220);
+    seekFallbackTimer = window.setTimeout(finishSeek, 1000);
   }
 
   function activateLoop() {
@@ -115,8 +148,7 @@
   }
 
   function clampTime(value) {
-    const duration = getDuration();
-    return duration > 0 ? Math.max(0, Math.min(duration, value)) : null;
+    return loopCore.clampTime(value, getDuration());
   }
 
   function setMarker(kind, value) {
@@ -172,6 +204,10 @@
     const fraction = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
     setMarker(state.armed, fraction * duration);
     state.armed = null;
+    // This click is choosing a marker, not a normal seek. Letting YTM's slider
+    // handler run afterward can override the A seek and leave playback paused.
+    event.preventDefault();
+    event.stopImmediatePropagation();
     if (state.start !== null && state.end !== null) activateLoop();
     render();
   }
@@ -282,12 +318,14 @@
   function enforceLoopBounds() {
     if (!media || !state.enabled || state.start === null || state.end === null || state.looping) return;
     const time = media.currentTime;
-    if (time < state.start || time >= state.end - 0.02) seekToStart();
+    if (loopCore.isOutsideLoop(time, state.start, state.end)) seekToStart();
   }
 
   function onSeeking() {
     if (!media || !state.enabled || state.start === null || state.end === null || state.looping) return;
-    if (media.currentTime < state.start || media.currentTime >= state.end) seekToStart();
+    if (loopCore.isOutsideLoop(media.currentTime, state.start, state.end)) {
+      seekToStart({ resumePlayback: !media.paused });
+    }
   }
 
   function setMedia(nextMedia) {
@@ -297,6 +335,10 @@
       media.removeEventListener("seeking", onSeeking);
       media.removeEventListener("play", onSeeking);
     }
+    seekSequence += 1;
+    activeSeekCleanup?.();
+    activeSeekCleanup = null;
+    state.looping = false;
     media = nextMedia;
     if (media) {
       media.addEventListener("timeupdate", enforceLoopBounds);
