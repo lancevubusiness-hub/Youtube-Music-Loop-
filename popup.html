@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube Music A-B Loop</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup-core.js" defer></script>
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main class="popup">
+      <header class="brand">
+        <img src="icon128.png" alt="" width="34" height="34">
+        <div>
+          <p class="eyebrow">YOUTUBE MUSIC</p>
+          <h1>Section loop</h1>
+        </div>
+      </header>
+
+      <p class="intro">Set A and B from the playhead, or adjust the markers on the timeline.</p>
+
+      <section class="track-card" aria-label="Current track">
+        <div class="track-copy">
+          <span class="eyebrow">NOW PLAYING</span>
+          <strong id="track-title">Connecting to YouTube Music…</strong>
+        </div>
+        <span id="playhead" class="playhead">--:--</span>
+      </section>
+
+      <section class="loop-readout" aria-live="polite">
+        <span id="loop-label">Choose a start and end</span>
+        <span id="loop-status" class="status">Ready</span>
+      </section>
+
+      <div class="point-actions">
+        <button id="set-a" class="point-button" type="button" disabled>
+          <span class="point-symbol">A</span><span>Set start now</span>
+        </button>
+        <button id="set-b" class="point-button" type="button" disabled>
+          <span class="point-symbol">B</span><span>Set end now</span>
+        </button>
+      </div>
+
+      <button id="toggle-controls" class="secondary-button" type="button" disabled>Show timeline controls</button>
+      <button id="clear-loop" class="text-button" type="button" disabled>Clear loop points</button>
+      <p id="feedback" class="feedback" role="status"></p>
+    </main>
+  </body>
+</html>

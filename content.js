@@ -1,6 +1,12 @@
 (() => {
   "use strict";
 
+  const INSTANCE_KEY = "__ytmAbLoopController";
+  if (window[INSTANCE_KEY]) {
+    window[INSTANCE_KEY].show();
+    return;
+  }
+
   const loopCore = window.YtmAbLoopCore;
   const MIN_LOOP_SECONDS = 0.25;
   const state = {
@@ -10,6 +16,7 @@
     enabled: false,
     trackKey: "",
     looping: false,
+    uiVisible: true,
     draggingPanel: false,
     panelPosition: null
   };
@@ -28,9 +35,13 @@
   let clearButton = null;
   let statusText = null;
   let syncQueued = false;
-  let seekSequence = 0;
-  let seekFallbackTimer = 0;
-  let activeSeekCleanup = null;
+  const seekController = loopCore.createSeekController({
+    getMedia: () => media,
+    getStart: () => state.start,
+    setLooping: (looping) => { state.looping = looping; },
+    schedule: (callback, delay) => window.setTimeout(callback, delay),
+    cancelSchedule: (timer) => window.clearTimeout(timer)
+  });
 
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds) || seconds < 0) return "--:--";
@@ -90,45 +101,8 @@
       : state.armed ? `Click timeline for ${state.armed === "start" ? "A" : "B"}` : "Set A, then B";
   }
 
-  function seekToStart({ resumePlayback = true } = {}) {
-    if (!media || state.start === null) return;
-    const targetMedia = media;
-    const shouldResume = resumePlayback && !targetMedia.paused;
-    const token = ++seekSequence;
-    activeSeekCleanup?.();
-    state.looping = true;
-
-    const finishSeek = () => {
-      if (token !== seekSequence) return;
-      targetMedia.removeEventListener("seeked", finishSeek);
-      window.clearTimeout(seekFallbackTimer);
-      seekFallbackTimer = 0;
-      activeSeekCleanup = null;
-      state.looping = false;
-
-      // Some YTM seeks pause playback as part of the timeline interaction.
-      // Resume only if the player was already running when the loop seek began.
-      if (shouldResume && media === targetMedia && targetMedia.paused) {
-        const playRequest = targetMedia.play();
-        playRequest?.catch(() => {});
-      }
-    };
-
-    activeSeekCleanup = () => {
-      targetMedia.removeEventListener("seeked", finishSeek);
-      window.clearTimeout(seekFallbackTimer);
-      seekFallbackTimer = 0;
-    };
-    targetMedia.addEventListener("seeked", finishSeek, { once: true });
-    try {
-      targetMedia.currentTime = state.start;
-    } catch (_) {
-      activeSeekCleanup?.();
-      activeSeekCleanup = null;
-      state.looping = false;
-      return;
-    }
-    seekFallbackTimer = window.setTimeout(finishSeek, 1000);
+  function seekToStart() {
+    seekController.seekToStart();
   }
 
   function activateLoop() {
@@ -139,6 +113,7 @@
   }
 
   function resetRange() {
+    seekController.cancel();
     state.start = null;
     state.end = null;
     state.armed = null;
@@ -335,10 +310,7 @@
       media.removeEventListener("seeking", onSeeking);
       media.removeEventListener("play", onSeeking);
     }
-    seekSequence += 1;
-    activeSeekCleanup?.();
-    activeSeekCleanup = null;
-    state.looping = false;
+    seekController.cancel();
     media = nextMedia;
     if (media) {
       media.addEventListener("timeupdate", enforceLoopBounds);
@@ -367,7 +339,7 @@
     if (progressBar && layer) {
       const rect = progressBar.getBoundingClientRect();
       const visible = rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
-      layer.style.display = visible ? "block" : "none";
+      layer.style.display = visible && state.uiVisible ? "block" : "none";
       layer.style.left = `${rect.left}px`;
       layer.style.top = `${rect.top}px`;
       layer.style.width = `${rect.width}px`;
@@ -398,6 +370,70 @@
       sync();
     }, 100);
   }
+
+  function publicState() {
+    return {
+      supported: true,
+      title: document.querySelector(".ytmusicTrackInfoTitle")?.textContent?.trim() || document.title || "YouTube Music",
+      currentTime: media?.currentTime ?? 0,
+      duration: getDuration(),
+      start: state.start,
+      end: state.end,
+      enabled: state.enabled,
+      uiVisible: state.uiVisible
+    };
+  }
+
+  function setPointAtCurrentTime(kind) {
+    if (!media || !Number.isFinite(media.currentTime)) return publicState();
+    setMarker(kind, media.currentTime);
+    state.armed = null;
+    if (state.start !== null && state.end !== null) activateLoop();
+    render();
+    return publicState();
+  }
+
+  function showUI() {
+    state.uiVisible = true;
+    sync();
+    return publicState();
+  }
+
+  function toggleUI() {
+    state.uiVisible = !state.uiVisible;
+    sync();
+    return publicState();
+  }
+
+  window[INSTANCE_KEY] = Object.freeze({ show: showUI, toggle: toggleUI, getState: publicState });
+  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    if (!message || typeof message.type !== "string" || !message.type.startsWith("YTM_AB_")) return;
+    let result;
+    switch (message.type) {
+      case "YTM_AB_GET_STATE":
+        result = publicState();
+        break;
+      case "YTM_AB_SHOW":
+        result = showUI();
+        break;
+      case "YTM_AB_TOGGLE_UI":
+        result = toggleUI();
+        break;
+      case "YTM_AB_SET_A_NOW":
+        result = setPointAtCurrentTime("start");
+        break;
+      case "YTM_AB_SET_B_NOW":
+        result = setPointAtCurrentTime("end");
+        break;
+      case "YTM_AB_CLEAR":
+        resetRange();
+        result = publicState();
+        break;
+      default:
+        return;
+    }
+    sendResponse(result);
+  });
 
   const observer = new MutationObserver(queueSync);
   observer.observe(document.documentElement, { childList: true, subtree: true });

@@ -2,16 +2,16 @@
   "manifest_version": 3,
   "name": "YouTube Music A-B Loop",
   "version": "1.0.0",
-  "description": "Loop any section of a YouTube Music track. Set A and B on the timeline, then fine-tune either marker by dragging.",
+  "description": "Loop YouTube Music sections. Set A and B from the toolbar popup or timeline, then keep playback inside that range.",
   "icons": {
     "128": "icon128.png"
   },
-  "content_scripts": [
-    {
-      "matches": ["https://music.youtube.com/*"],
-      "js": ["loop-core.js", "content.js"],
-      "css": ["content.css"],
-      "run_at": "document_idle"
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "YouTube Music A-B Loop",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon128.png"
     }
-  ]
+  }
 }
