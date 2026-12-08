@@ -2,7 +2,7 @@
 
 ## Name
 
-YouTube Music A/B Loop
+YouTube Music Looper
 
 ## Short description
 

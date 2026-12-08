@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-08
+
+- Rename the extension to **YouTube Music Looper** across Chrome, the popup, and the store listing.
+- Prepare a clean release package with only the files the extension needs.
+- Keep the release package limited to the extension's runtime files, with no external dependencies.
+
 ## 1.0.0
 
 - Add draggable A/B markers for YouTube Music playback.

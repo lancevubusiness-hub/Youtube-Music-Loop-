@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Music A-B Loop",
-  "version": "1.0.0",
-  "description": "Loop YouTube Music sections. Set A and B from the toolbar popup or timeline, then keep playback inside that range.",
+  "name": "YouTube Music Looper",
+  "version": "1.1.0",
+  "description": "Loop any section of a YouTube Music track with adjustable start and end points.",
   "icons": {
     "128": "icon128.png"
   },
   "permissions": ["activeTab", "scripting"],
   "action": {
-    "default_title": "YouTube Music A-B Loop",
+    "default_title": "YouTube Music Looper",
     "default_popup": "popup.html",
     "default_icon": {
       "128": "icon128.png"

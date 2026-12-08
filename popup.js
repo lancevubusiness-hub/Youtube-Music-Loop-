@@ -27,7 +27,7 @@
   function setUnavailable(message) {
     elements.title.textContent = "YouTube Music isn’t open";
     elements.playhead.textContent = "--:--";
-    elements.loopLabel.textContent = "Open music.youtube.com to use A-B Loop.";
+    elements.loopLabel.textContent = "Open music.youtube.com to use the looper.";
     elements.loopStatus.textContent = "Unavailable";
     elements.feedback.textContent = message;
   }
