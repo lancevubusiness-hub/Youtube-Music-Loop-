@@ -20,7 +20,7 @@ Loop the part of a YouTube Music track you want to hear again. Open the extensio
 
 ## Use
 
-1. Click the extension icon. Its popup opens and the timeline controls appear on the current YouTube Music tab without a page refresh.
+1. Click the extension icon to open the popup without refreshing YouTube Music. The floating control strip stays tucked away; choose **Show timeline controls** if you want it on the page.
 2. In the popup, choose **Set start now** and **Set end now** to use the current playhead, or use **A** and **B** on the timeline to place exact points.
 3. Playback jumps to A and loops inside the range. Drag the timeline markers to fine-tune it.
 4. Use **Clear loop points** in the popup or **×** on the timeline to return to normal playback.

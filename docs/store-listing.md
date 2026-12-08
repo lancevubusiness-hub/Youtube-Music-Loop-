@@ -10,7 +10,7 @@ Loop any section of a YouTube Music track. Set A and B from the toolbar popup or
 
 ## Detailed description
 
-Repeat the part of a track you want to hear again. Open the toolbar popup on YouTube Music to set A and B at the playhead, or use the compact timeline controls to place each point exactly. Playback jumps to A and stays inside that range until you clear the markers.
+Repeat the part of a track you want to hear again. Open the toolbar popup on YouTube Music to set A and B at the playhead, or reveal the compact timeline controls to place each point exactly. The toolbar popup opens on its own, keeping the page clear until you choose to show the floating controls. Playback jumps to A and stays inside that range until you clear the markers.
 
 Drag the compact control panel out of the way, or move either timeline marker to fine-tune the loop. YouTube Music's own play and pause controls remain available.
 

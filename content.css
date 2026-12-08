@@ -13,6 +13,10 @@
   display: none !important;
 }
 
+html[data-ytm-ab-panel-visible="false"] #ytm-ab-loop-layer .ytm-ab-controls {
+  display: none !important;
+}
+
 #ytm-ab-loop-layer .ytm-ab-line {
   position: absolute;
   top: 50%;

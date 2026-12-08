@@ -43,6 +43,7 @@
     await chrome.scripting.executeScript({
       target: { tabId: activeTabId },
       func: (isVisible) => {
+        document.documentElement.dataset.ytmAbPanelVisible = String(isVisible);
         const panel = document.querySelector("#ytm-ab-loop-layer .ytm-ab-controls");
         if (panel) panel.hidden = !isVisible;
       },
