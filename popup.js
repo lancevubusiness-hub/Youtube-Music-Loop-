@@ -15,6 +15,7 @@
 
   let activeTabId = null;
   let refreshTimer = 0;
+  let controlsHiddenByPopup = false;
 
   function formatTime(value) {
     if (!Number.isFinite(value) || value < 0) return "--:--";
@@ -37,6 +38,30 @@
     return chrome.tabs.sendMessage(activeTabId, { type });
   }
 
+  async function setPanelNodeVisibility(visible) {
+    if (activeTabId === null) return;
+    await chrome.scripting.executeScript({
+      target: { tabId: activeTabId },
+      func: (isVisible) => {
+        const panel = document.querySelector("#ytm-ab-loop-layer .ytm-ab-controls");
+        if (panel) panel.hidden = !isVisible;
+      },
+      args: [visible]
+    });
+  }
+
+  async function setFloatingControlsVisible(visible) {
+    controlsHiddenByPopup = !visible;
+    let state = null;
+    try {
+      state = await send(visible ? "YTM_AB_SHOW" : "YTM_AB_HIDE");
+    } catch (_) {
+      // The DOM fallback also handles a content script left over from an older extension version.
+    }
+    await setPanelNodeVisibility(visible);
+    if (state) render(state);
+  }
+
   async function connect() {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab?.id || !window.YtmPopupCore.isYouTubeMusicUrl(tab.url)) {
@@ -45,6 +70,11 @@
     }
 
     activeTabId = tab.id;
+    try {
+      await setPanelNodeVisibility(false);
+    } catch (_) {
+      // The panel may not have been injected yet.
+    }
     try {
       await send("YTM_AB_GET_STATE");
     } catch (_) {
@@ -61,7 +91,7 @@
     }
 
     try {
-      await send("YTM_AB_SHOW");
+      await setFloatingControlsVisible(false);
       await refresh();
       refreshTimer = window.setInterval(refresh, 500);
     } catch (_) {
@@ -78,7 +108,8 @@
     const active = state.enabled && state.start !== null && state.end !== null;
     elements.loopStatus.textContent = active ? "Loop active" : "Ready";
     elements.loopStatus.dataset.active = String(active);
-    elements.toggle.textContent = state.uiVisible ? "Hide timeline controls" : "Show timeline controls";
+    const controlsVisible = state.uiVisible && !controlsHiddenByPopup;
+    elements.toggle.textContent = controlsVisible ? "Hide timeline controls" : "Show timeline controls";
     elements.setA.disabled = !state.duration;
     elements.setB.disabled = !state.duration;
     elements.toggle.disabled = false;
@@ -106,7 +137,14 @@
 
   elements.setA.addEventListener("click", () => runCommand("YTM_AB_SET_A_NOW", "Start point set at the playhead."));
   elements.setB.addEventListener("click", () => runCommand("YTM_AB_SET_B_NOW", "End point set; the loop starts at A."));
-  elements.toggle.addEventListener("click", () => runCommand("YTM_AB_TOGGLE_UI", "Timeline controls updated."));
+  elements.toggle.addEventListener("click", async () => {
+    try {
+      await setFloatingControlsVisible(controlsHiddenByPopup);
+      elements.feedback.textContent = "Timeline controls updated.";
+    } catch (_) {
+      elements.feedback.textContent = "Could not update the timeline controls.";
+    }
+  });
   elements.clear.addEventListener("click", () => runCommand("YTM_AB_CLEAR", "Loop points cleared."));
   window.addEventListener("unload", () => window.clearInterval(refreshTimer));
 

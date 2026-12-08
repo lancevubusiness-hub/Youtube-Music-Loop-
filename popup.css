@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
-  font-family: Inter, Roboto, Arial, sans-serif;
-  background: #101114;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #121315;
   color: #f2f3f5;
   font-synthesis: none;
 }
@@ -9,19 +9,19 @@
 * { box-sizing: border-box; }
 
 body {
-  width: 340px;
+  width: 360px;
   margin: 0;
-  background: #101114;
+  background: #121315;
 }
 
 button { font: inherit; }
 
-.popup { padding: 18px; }
+.popup { padding: 20px; }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
 }
 
 .brand img {
@@ -40,9 +40,9 @@ button { font: inherit; }
 
 h1 {
   margin: 0;
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -.025em;
+  font-size: 18px;
+  font-weight: 620;
+  letter-spacing: -.035em;
 }
 
 .intro {
@@ -54,7 +54,7 @@ h1 {
 
 .track-card {
   display: flex;
-  min-height: 58px;
+  min-height: 62px;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -71,8 +71,8 @@ h1 {
   overflow: hidden;
   max-width: 225px;
   color: #f1f2f4;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 570;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -80,7 +80,7 @@ h1 {
 .playhead {
   flex: none;
   color: #c6c8cd;
-  font-size: 10px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -110,48 +110,49 @@ h1 {
 
 .point-button {
   display: flex;
-  min-height: 42px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1px solid #555961;
-  border-radius: 9px;
-  background: #22242a;
+  border: 1px solid #55585f;
+  border-radius: 10px;
+  background: #222428;
   color: #f5f6f8;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
+  letter-spacing: -.01em;
 }
 
 .point-button:hover:not(:disabled) {
-  border-color: #d8dbe1;
-  background: #2c2f35;
+  border-color: #c5c8ce;
+  background: #2d2f33;
 }
 
 .point-symbol {
   display: grid;
-  width: 21px;
-  height: 21px;
+  width: 24px;
+  height: 24px;
   place-items: center;
-  border: 1px solid #aeb2ba;
-  border-radius: 6px;
-  background: #34373e;
+  border: 1px solid #b4b7bd;
+  border-radius: 7px;
+  background: #383a3f;
   color: #fff;
-  font-size: 10px;
-  font-weight: 800;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 .secondary-button {
   width: 100%;
-  min-height: 36px;
+  min-height: 40px;
   margin-top: 9px;
   border: 1px solid #42454c;
-  border-radius: 8px;
+  border-radius: 9px;
   background: transparent;
   color: #e1e3e7;
   cursor: pointer;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 570;
 }
 
 .secondary-button:hover:not(:disabled) { background: #202227; }
@@ -164,7 +165,7 @@ h1 {
   background: transparent;
   color: #aaadb4;
   cursor: pointer;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .text-button:hover:not(:disabled) { color: #fff; }

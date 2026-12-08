@@ -2,10 +2,7 @@
   "use strict";
 
   const INSTANCE_KEY = "__ytmAbLoopController";
-  if (window[INSTANCE_KEY]) {
-    window[INSTANCE_KEY].show();
-    return;
-  }
+  if (window[INSTANCE_KEY]) return;
 
   const loopCore = window.YtmAbLoopCore;
   const MIN_LOOP_SECONDS = 0.25;
@@ -16,7 +13,7 @@
     enabled: false,
     trackKey: "",
     looping: false,
-    uiVisible: true,
+    uiVisible: false,
     draggingPanel: false,
     panelPosition: null
   };
@@ -339,11 +336,12 @@
     if (progressBar && layer) {
       const rect = progressBar.getBoundingClientRect();
       const visible = rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
-      layer.style.display = visible && state.uiVisible ? "block" : "none";
+      layer.style.display = visible ? "block" : "none";
       layer.style.left = `${rect.left}px`;
       layer.style.top = `${rect.top}px`;
       layer.style.width = `${rect.width}px`;
       layer.style.height = `${rect.height}px`;
+      if (controls) controls.hidden = !state.uiVisible;
       if (controls && state.panelPosition && !state.draggingPanel) {
         placePanel(state.panelPosition.left, state.panelPosition.top);
       }
@@ -399,13 +397,19 @@
     return publicState();
   }
 
+  function hideUI() {
+    state.uiVisible = false;
+    sync();
+    return publicState();
+  }
+
   function toggleUI() {
     state.uiVisible = !state.uiVisible;
     sync();
     return publicState();
   }
 
-  window[INSTANCE_KEY] = Object.freeze({ show: showUI, toggle: toggleUI, getState: publicState });
+  window[INSTANCE_KEY] = Object.freeze({ show: showUI, hide: hideUI, toggle: toggleUI, getState: publicState });
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (!message || typeof message.type !== "string" || !message.type.startsWith("YTM_AB_")) return;
     let result;
@@ -415,6 +419,9 @@
         break;
       case "YTM_AB_SHOW":
         result = showUI();
+        break;
+      case "YTM_AB_HIDE":
+        result = hideUI();
         break;
       case "YTM_AB_TOGGLE_UI":
         result = toggleUI();

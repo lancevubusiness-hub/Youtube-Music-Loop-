@@ -5,7 +5,7 @@
   z-index: 2147483000 !important;
   overflow: visible !important;
   pointer-events: none !important;
-  font-family: Roboto, Arial, sans-serif !important;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
   color: #fff !important;
 }
 
@@ -45,7 +45,7 @@
   pointer-events: auto;
   cursor: grab;
   touch-action: none;
-  font: 800 9px/14px Roboto, Arial, sans-serif;
+  font: 700 9px/14px ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   text-align: center;
 }
 
@@ -74,13 +74,14 @@
   top: 8px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   max-width: min(calc(100vw - 16px), 360px);
-  padding: 3px 5px;
-  border: 1px solid #b889d45c;
-  border-radius: 8px;
-  background: #10101adb;
-  box-shadow: 0 2px 9px #0007;
+  min-height: 38px;
+  padding: 4px 7px;
+  border: 1px solid #55585f;
+  border-radius: 10px;
+  background: rgba(24, 25, 28, 0.97);
+  box-shadow: 0 4px 14px #0009, inset 0 1px #ffffff0a;
   pointer-events: auto;
   white-space: nowrap;
 }
@@ -92,50 +93,52 @@
   min-width: 21px;
   height: 21px;
   padding: 0 5px;
-  border: 1px solid #ffffff27;
-  border-radius: 6px;
-  background: #272631;
-  color: #f6f2ff;
-  font: 600 10px/1 Roboto, Arial, sans-serif;
+  border: 1px solid #4d5056;
+  border-radius: 7px;
+  background: #292b2f;
+  color: #f1f2f4;
+  font: 560 11px/1 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   cursor: pointer;
 }
 
 #ytm-ab-loop-layer .ytm-ab-controls button:hover {
-  background: #383344;
-  border-color: #c09bff;
+  background: #383a3f;
+  border-color: #aeb2ba;
 }
 
 #ytm-ab-loop-layer .ytm-ab-controls button.ytm-ab-armed {
-  border-color: #e1e3e7;
-  box-shadow: 0 0 0 1px #e1e3e780;
-  color: #fff;
+  border-color: #f3f4f6;
+  background: #e1e3e7;
+  box-shadow: 0 0 0 1px #ffffff70;
+  color: #17181a;
 }
 
 #ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-set-a,
 #ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-set-b {
-  min-width: 25px;
-  height: 23px;
-  border-radius: 7px;
-  font-weight: 700;
+  min-width: 32px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 12px !important;
+  font-weight: 650 !important;
 }
 
 #ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-set-a {
-  border-color: #858991;
-  box-shadow: inset 0 0 0 1px #c8cbd120;
+  border-color: #9a9da3;
+  box-shadow: inset 0 0 0 1px #ffffff14;
 }
 
 #ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-set-b {
-  border-color: #656a73;
-  box-shadow: inset 0 0 0 1px #c8cbd120;
+  border-color: #777b82;
+  box-shadow: inset 0 0 0 1px #ffffff14;
 }
 
 #ytm-ab-loop-layer .ytm-ab-controls .ytm-ab-drag {
-  min-width: 17px;
-  width: 17px;
+  min-width: 20px;
+  width: 20px;
   padding: 0;
   border-color: transparent;
   background: transparent;
-  color: #c7c1d7;
+  color: #c6c8cd;
   cursor: move;
   font-size: 13px;
   touch-action: none;
@@ -143,8 +146,8 @@
 
 #ytm-ab-loop-layer .ytm-ab-status {
   padding: 0 3px;
-  color: #ded8e8;
-  font: 10px/1.2 Roboto, Arial, sans-serif;
+  color: #d5d7dc;
+  font: 11px/1.2 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @media (max-width: 420px) {

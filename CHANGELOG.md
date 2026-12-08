@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 — 2026-12-08
+
+- Remove the floating control panel from the extension popup's opening flow so the toolbar popup is the single surface.
+- Keep timeline markers visible while the optional control panel is hidden.
+- Refine the A/B controls with larger monochrome targets, a softer system font, and a cleaner popup first paint.
+
 ## 1.1.0 — 2026-12-08
 
 - Rename the extension to **YouTube Music Looper** across Chrome, the popup, and the store listing.

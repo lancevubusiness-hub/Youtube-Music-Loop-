@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Music Looper",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Loop any section of a YouTube Music track with adjustable start and end points.",
   "icons": {
     "128": "icon128.png"
